@@ -67,7 +67,8 @@
 </html>
 <div style="margin-top:100px">
     <form action="/istatistik/resimyukle" method="post" enctype="multipart/form-data">
-        <input type="file" name="dosya" id="dosya" class="btn btn-primary" />
+    @Html.AntiForgeryToken()
+        <input type="file" name="dosya" id="dosya" accept=".jpg,.jpeg,.png,.gif" class="btn btn-primary" />
         <br />
         <input type="submit" value="Kaydet" class="btn btn-warning" />
     </form> 
