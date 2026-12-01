@@ -13,7 +13,7 @@ namespace MvcKutuphane.Controllers
         // GET: Panelim
 
         DB_LIBRARYEntities db = new DB_LIBRARYEntities();
-        [Authorize]
+        [Authorize(Roles = "Member")]
         public ActionResult Index()
         {
             var uyemail = (string)Session["Mail"];

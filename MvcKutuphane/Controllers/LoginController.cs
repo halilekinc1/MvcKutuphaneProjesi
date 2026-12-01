@@ -11,6 +11,14 @@ namespace MvcKutuphane.Controllers
     {
         // GET: Login
         DB_LIBRARYEntities db = new DB_LIBRARYEntities();
+
+        private void SetRoleCookie(string name, string role)
+        {
+            var ticket = new FormsAuthenticationTicket(1, name, DateTime.Now, DateTime.Now.AddMinutes(30), false, role);
+            var cookie = new HttpCookie(FormsAuthentication.FormsCookieName, FormsAuthentication.Encrypt(ticket)) { HttpOnly = true };
+            Response.Cookies.Add(cookie);
+        }
+
         
         public ActionResult GirisYap()
         {
@@ -23,7 +31,7 @@ namespace MvcKutuphane.Controllers
             var bilgiler = db.TBLUYELER.FirstOrDefault(x => x.MAIL == p.MAIL && x.SIFRE == p.SIFRE);
             if (bilgiler != null)
             {
-                FormsAuthentication.SetAuthCookie(bilgiler.MAIL, false);
+                SetRoleCookie(bilgiler.MAIL, "Member");
                 Session["Mail"] = bilgiler.MAIL.ToString();
                 //TempData["id"] = bilgiler.ID.ToString();
                 //TempData["Ad"] = bilgiler.AD.ToString();
@@ -50,7 +58,7 @@ namespace MvcKutuphane.Controllers
             var bilgiler = db.TBLADMIN.FirstOrDefault(x => x.KULLANICIADI == p.KULLANICIADI && x.SIFRE == p.SIFRE);
             if (bilgiler != null)
             {
-                FormsAuthentication.SetAuthCookie(bilgiler.KULLANICIADI, false);
+                SetRoleCookie(bilgiler.KULLANICIADI, "Admin");
                 Session["KULLANICIADI"] = bilgiler.KULLANICIADI.ToString();
                 //TempData["id"] = bilgiler.ID.ToString();
                 //TempData["Ad"] = bilgiler.AD.ToString();

@@ -9,6 +9,7 @@ using MvcKutuphane.Models.Entity;
 
 namespace MvcKutuphane.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class istatistikController : Controller
     {
         // GET: istatistik
