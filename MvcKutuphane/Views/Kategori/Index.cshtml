@@ -19,7 +19,12 @@
     <tr>
         <td>@ktg.ID</td>
         <td>@ktg.AD</td>
-        <td><a href="/Kategori/KategoriSil/@ktg.ID" class="btn btn-danger">Sil</a></td>
+        <td>@{ var ID = ktg.ID; }
+@using (Html.BeginForm("KategoriSil", "Kategori", new { id = ID }, FormMethod.Post, new { style = "display:inline" }))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger" onclick="return confirm('Silmek İstiyor Musunuz?')">Sil</button>
+}</td>
         <td><a href="/Kategori/KategoriGetir/@ktg.ID" class="btn btn-success">Güncelle</a></td>
     </tr>
     }

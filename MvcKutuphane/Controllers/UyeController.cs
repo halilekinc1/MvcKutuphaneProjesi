@@ -20,6 +20,8 @@ namespace MvcKutuphane.Controllers
             return View(degerler);
         }
         [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult UyeEkle()
         {
             return View();
@@ -35,6 +37,8 @@ namespace MvcKutuphane.Controllers
             db.SaveChanges();
             return View();
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult UyeSil(int id)
         {
             var uye = db.TBLUYELER.Find(id);
@@ -47,6 +51,8 @@ namespace MvcKutuphane.Controllers
             var uye = db.TBLUYELER.Find(id);
             return View("UyeGetir", uye);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult UyeGuncelle(TBLUYELER p)
         {
             var uye = db.TBLUYELER.Find(p.ID);

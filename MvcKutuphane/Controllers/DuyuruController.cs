@@ -17,6 +17,8 @@ namespace MvcKutuphane.Controllers
             return View(degerler);
         }
         [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult YeniDuyuru()
         {
             return View();
@@ -28,6 +30,8 @@ namespace MvcKutuphane.Controllers
             db.SaveChanges();
             return RedirectToAction("Index");
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult DuyuruSil(int id)
         {
             var duyuru = db.TBLDUYURULAR.Find(id);
@@ -40,6 +44,8 @@ namespace MvcKutuphane.Controllers
             var duyuru = db.TBLDUYURULAR.Find(p.ID);
             return View("DuyuruDetay", duyuru);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult DuyuruGuncelle(TBLDUYURULAR t)
         {
             var duyuru = db.TBLDUYURULAR.Find(t.ID);

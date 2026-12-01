@@ -17,6 +17,8 @@ namespace MvcKutuphane.Controllers
             return View(degerler);
         }
         [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult PersonelEkle()
         {
             return View();
@@ -32,6 +34,8 @@ namespace MvcKutuphane.Controllers
             db.SaveChanges();
             return View();
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult PersonelSil(int id)
         {
             var person = db.TBLPERSONELLER.Find(id);
@@ -45,6 +49,8 @@ namespace MvcKutuphane.Controllers
             return View("PersonelGetir", prs);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult PersonelGuncelle(TBLPERSONELLER p)
         {
             var prs = db.TBLPERSONELLER.Find(p.ID);

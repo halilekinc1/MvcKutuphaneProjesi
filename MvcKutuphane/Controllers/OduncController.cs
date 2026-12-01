@@ -17,6 +17,8 @@ namespace MvcKutuphane.Controllers
             return View(degerler);
         }
         [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult OduncVer()
         {
             List<SelectListItem> deger1 = (from x in db.TBLUYELER.ToList()
@@ -66,6 +68,8 @@ namespace MvcKutuphane.Controllers
             ViewBag.dgr = d3.TotalDays;
             return View("Odunciade", odn);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult OduncGuncelle(TBLHAREKETLER p)
         {
             var hrk = db.TBLHAREKETLER.Find(p.ID);
