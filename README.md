@@ -39,7 +39,6 @@ MvcKutuphane/
 ├── Content/, Scripts/ Front-end libraries
 ├── web*/             Bundled front-end templates
 └── Web.config
-DB_LIBRARY.bak        SQL Server backup file (see Configuration)
 ```
 
 ## Installation
@@ -47,14 +46,14 @@ DB_LIBRARY.bak        SQL Server backup file (see Configuration)
 Requirements: Windows, Visual Studio with the ASP.NET and web development workload, IIS Express, SQL Server.
 
 1. Clone the repository.
-2. Create the `DB_LIBRARY` database. The repository includes a SQL Server backup (`DB_LIBRARY.bak`) that can be restored, but see the security note below. No schema script is provided; `Models/Entity/Model1.edmx` shows the expected tables.
+2. Create the `DB_LIBRARY` database. No schema script or database backup is provided (a backup that was previously committed was removed because it may contain personal data); `Models/Entity/Model1.edmx` shows the expected tables.
 3. Open `MvcKutuphane.sln`, restore NuGet packages and run with IIS Express.
 
 ## Configuration
 
 Connection strings are in `MvcKutuphane/Web.config` and use local SQL Server with Windows integrated security (no credentials are stored in the repository). Check that the `initial catalog` (`DB_LIBRARY`) matches your database.
 
-> **Security note:** `DB_LIBRARY.bak` may contain personal data (for example phone numbers and e-mail addresses). Do not restore or publish real member data from it.
+> Database backups (`*.bak`) are git-ignored. Do not publish real member data.
 
 ## Usage
 
@@ -74,7 +73,7 @@ The project has no automated tests. `Views/Home/Test2.cshtml` and `Deneme.cshtml
 - Store hashed passwords instead of plain-text values.
 - Validate uploaded file type and size in the image upload action.
 - Remove experimental pages and unused front-end templates.
-- Provide a schema script instead of a database backup.
+- Provide a schema script and anonymised sample data.
 - Add automated tests.
 
 ## License
