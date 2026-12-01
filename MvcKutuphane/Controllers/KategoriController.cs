@@ -17,6 +17,8 @@ namespace MvcKutuphane.Controllers
             return View(degerler);
         }
         [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult KategoriEkle()
         {
             return View();
@@ -28,6 +30,8 @@ namespace MvcKutuphane.Controllers
             db.SaveChanges();
             return View();
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult KategoriSil(int id)
         {
             var kategori = db.TBLKATEGORI.Find(id);
@@ -40,6 +44,8 @@ namespace MvcKutuphane.Controllers
             var ktg = db.TBLKATEGORI.Find(id);
             return View("KategoriGetir", ktg);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult KategoriGuncelle(TBLKATEGORI p)
         {
             var ktg = db.TBLKATEGORI.Find(p.ID);

@@ -21,6 +21,8 @@ namespace MvcKutuphane.Controllers
             return View(kitaplar.ToList());
         }
         [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult KitapEkle()
         {
             List<SelectListItem> deger1 = (from i in db.TBLKATEGORI.ToList()
@@ -51,6 +53,8 @@ namespace MvcKutuphane.Controllers
             db.SaveChanges();
             return RedirectToAction("Index");
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult KitapSil(int id)
         {
             var kitap = db.TBLKITAP.Find(id);
@@ -79,6 +83,8 @@ namespace MvcKutuphane.Controllers
 
             return View("KitapGetir", ktp);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult KitapGuncelle(TBLKITAP p)
         {
             var kitap = db.TBLKITAP.Find(p.ID);

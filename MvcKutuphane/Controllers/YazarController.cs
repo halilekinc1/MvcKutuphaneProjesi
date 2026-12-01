@@ -16,6 +16,8 @@ namespace MvcKutuphane.Controllers
             return View(degerler);
         }
         [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult YazarEkle()
         {
             return View();
@@ -30,6 +32,8 @@ namespace MvcKutuphane.Controllers
             db.SaveChanges();
             return View();
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult YazarSil(int id)
         {
             var yazar = db.TBLYAZAR.Find(id);
@@ -42,6 +46,8 @@ namespace MvcKutuphane.Controllers
             var yzr = db.TBLYAZAR.Find(id);
             return View("YazarGetir", yzr);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult YazarGuncelle(TBLYAZAR p)
         {
             var yzr = db.TBLYAZAR.Find(p.ID);

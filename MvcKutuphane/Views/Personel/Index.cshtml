@@ -19,7 +19,12 @@
         <tr>
             <td>@prs.ID</td>
             <td>@prs.PERSONEL</td>
-            <td><a href="/Personel/PersonelSil/@prs.ID" class="btn btn-danger">Sil</a></td>
+            <td>@{ var ID = prs.ID; }
+@using (Html.BeginForm("PersonelSil", "Personel", new { id = ID }, FormMethod.Post, new { style = "display:inline" }))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger" onclick="return confirm('Silmek İstiyor Musunuz?')">Sil</button>
+}</td>
             <td><a href="/Personel/PersonelGetir/@prs.ID" class="btn btn-success">Güncelle</a></td>
         </tr>
     }

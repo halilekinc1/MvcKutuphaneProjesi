@@ -26,7 +26,12 @@
         <td>@uye.AD</td>
         <td>@uye.SOYAD</td>
         <td>@uye.OKUL</td>
-        <td><a href="/Uye/UyeSil/@uye.ID" class="btn btn-danger">Sil</a></td>
+        <td>@{ var ID = uye.ID; }
+@using (Html.BeginForm("UyeSil", "Uye", new { id = ID }, FormMethod.Post, new { style = "display:inline" }))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger" onclick="return confirm('Silmek İstiyor Musunuz?')">Sil</button>
+}</td>
         <td><a href="/Uye/UyeGetir/@uye.ID" class="btn btn-success">Güncelle</a></td>
         <td><a href="/Uye/UyeKitapGecmis/@uye.ID" class="btn btn-success" style="background-color:lightseagreen">Kitap Geçmişi</a></td>
     </tr>
