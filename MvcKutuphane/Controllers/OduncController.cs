@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using MvcKutuphane.Models.Entity;
 namespace MvcKutuphane.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class OduncController : Controller
     {
         // GET: Odunc

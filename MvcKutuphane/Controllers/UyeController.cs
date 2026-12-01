@@ -8,6 +8,7 @@ using PagedList;
 using PagedList.Mvc;
 namespace MvcKutuphane.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class UyeController : Controller
     {
         // GET: Uye
